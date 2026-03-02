@@ -1,29 +1,48 @@
 from pydantic import BaseModel
+from typing import List
 
 class Blog(BaseModel):
     id: int
-    post: str
+    item: str
 
     model_config = {
         "json_schema_extra": {
             "examples": [
                 {
                     "id": 1,
-                    "post": "Example schema!"
+                    "item": "Example schema!"
                 }
             ]
         }
     }
     
-class BlogPost(BaseModel):
-    post: str
+class BlogItem(BaseModel):
+    item: str
     
     model_config = {
         "json_schema_extra": {
             "examples": [
                 {
-                    "post": "somthing!",
+                    "item": "somthing!",
                 }
             ]
+        }
+    }
+    
+class BlogItems(BaseModel):
+    posts: List[BlogItem]
+    
+    model_config = {
+        "json_schema_extra": {
+            "examples": {
+                "posts": [
+                    {
+                        "item": "Example schema 1!"
+                    },
+                    {
+                        "item": "Example schema 2!"
+                    }
+                ]
+            }
         }
     }
